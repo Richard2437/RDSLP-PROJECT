@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDSLP - Lenguajes de Programación</title>
+    <link rel="stylesheet" href="styles/seccion.css">
+    <link rel="stylesheet" href="styles/lenguajes.css">
+</head>
+<body>
+    <div class="section-container">
+        <!-- Header -->
+        <header class="header-section">
+            <div class="header-content">
+                <div class="back-button-container">
+                    <button id="back-btn" class="btn-back">← Volver al Inicio</button>
+                </div>
+                <h1> Lenguajes de Programación</h1>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-section">
+            <section class="content">
+                <div class="intro-card">
+                    <h2>Explorando Lenguajes de Programación</h2>
+                    <p>Descubre los lenguajes más populares y sus características. Cada lenguaje tiene un propósito específico en el mundo del desarrollo.</p>
+                </div>
+
+                <!-- Lenguajes Grid -->
+                <section class="languages-grid">
+                    <!-- Python -->
+                    <div class="language-card" data-language="python">
+                        <div class="language-header">
+                            <span class="language-badge python">Python</span>
+                            <span class="language-year">1991</span>
+                        </div>
+                        <div class="language-content">
+                            <h3>Python</h3>
+                            <p class="language-description">Lenguaje versátil, legible y potente para cualquier tipo de proyecto.</p>
+                            
+                            <div class="language-info">
+                                <strong>Paradigma:</strong> Multiparadigma (OOP, Funcional)
+                                <br><strong>Dificultad:</strong> Principiante
+                                <br><strong>Usos:</strong> IA, Data Science, Web, Scripts
+                            </div>
+
+                            <div class="code-block">
+                                <code>def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n-1) + fibonacci(n-2)
+
+resultado = fibonacci(10)
+print(f"Resultado: {resultado}")</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- JavaScript -->
+                    <div class="language-card" data-language="javascript">
+                        <div class="language-header">
+                            <span class="language-badge javascript">JavaScript</span>
+                            <span class="language-year">1995</span>
+                        </div>
+                        <div class="language-content">
+                            <h3> JavaScript</h3>
+                            <p class="language-description">El lenguaje de la web, esencial para frontend y Node.js.</p>
+                            
+                            <div class="language-info">
+                                <strong>Paradigma:</strong> Multiparadigma (Asíncrono)
+                                <br><strong>Dificultad:</strong> Intermedio
+                                <br><strong>Usos:</strong> Web, Frontend, Backend (Node.js)
+                            </div>
+
+                            <div class="code-block">
+                                <code>async function fetchData() {
+    try {
+        const response = await fetch('/api/data');
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Java -->
+                    <div class="language-card" data-language="java">
+                        <div class="language-header">
+                            <span class="language-badge java">Java</span>
+                            <span class="language-year">1995</span>
+                        </div>
+                        <div class="language-content">
+                            <h3> Java</h3>
+                            <p class="language-description">Potente lenguaje para aplicaciones empresariales y sistemas robustos.</p>
+                            
+                            <div class="language-info">
+                                <strong>Paradigma:</strong> Orientado a Objetos
+                                <br><strong>Dificultad:</strong> Intermedio
+                                <br><strong>Usos:</strong> Empresarial, Android, Backend
+                            </div>
+
+                            <div class="code-block">
+                                <code>public class Calculadora {
+    public int sumar(int a, int b) {
+        return a + b;
+    }
+    
+    public static void main(String[] args) {
+        Calculadora calc = new Calculadora();
+        System.out.println(calc.sumar(5, 3));
+    }
+}</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C++ -->
+                    <div class="language-card" data-language="cpp">
+                        <div class="language-header">
+                            <span class="language-badge cpp">C++</span>
+                            <span class="language-year">1985</span>
+                        </div>
+                        <div class="language-content">
+                            <h3> C++</h3>
+                            <p class="language-description">Alto rendimiento para sistemas, videojuegos y aplicaciones críticas.</p>
+                            
+                            <div class="language-info">
+                                <strong>Paradigma:</strong> Multiparadigma
+                                <br><strong>Dificultad:</strong> Avanzado
+                                <br><strong>Usos:</strong> Gaming, Sistemas, High Performance
+                            </div>
+
+                            <div class="code-block">
+                                <code>#include <iostream>
+using namespace std;
+
+int factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+int main() {
+    cout << factorial(5) << endl;
+    return 0;
+}</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SQL -->
+                    <div class="language-card" data-language="sql">
+                        <div class="language-header">
+                            <span class="language-badge sql">SQL</span>
+                            <span class="language-year">1974</span>
+                        </div>
+                        <div class="language-content">
+                            <h3> SQL</h3>
+                            <p class="language-description">Gestión de bases de datos relacionales - imprescindible para todo desarrollador.</p>
+                            
+                            <div class="language-info">
+                                <strong>Paradigma:</strong> Declarativo
+                                <br><strong>Dificultad:</strong> Principiante
+                                <br><strong>Usos:</strong> Bases de datos, Queries, Reporting
+                            </div>
+
+                            <div class="code-block">
+                                <code>SELECT usuarios.nombre, COUNT(posts.id) as total_posts
+FROM usuarios
+LEFT JOIN posts ON usuarios.id = posts.usuario_id
+GROUP BY usuarios.id
+ORDER BY total_posts DESC;</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Go -->
+                    <div class="language-card" data-language="go">
+                        <div class="language-header">
+                            <span class="language-badge go">Go</span>
+                            <span class="language-year">2009</span>
+                        </div>
+                        <div class="language-content">
+                            <h3> Go (Golang)</h3>
+                            <p class="language-description">Lenguaje moderno para sistemas concurrentes y cloud-native.</p>
+                            
+                            <div class="language-info">
+                                <strong>Paradigma:</strong> Imperativo, Concurrente
+                                <br><strong>Dificultad:</strong> Intermedio
+                                <br><strong>Usos:</strong> Cloud, Microservicios, DevOps
+                            </div>
+
+                            <div class="code-block">
+                                <code>package main
+
+import "fmt"
+
+func main() {
+    channel := make(chan string)
+    
+    go func() {
+        channel <- "¡Hola desde una goroutine!"
+    }()
+    
+    fmt.Println(<-channel)
+}</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Comparación -->
+                <section class="resources-section">
+                    <h3>¿Cuál Lenguaje Elegir?</h3>
+                    <ul>
+                        <li> <strong>Principiante:</strong> Python - Sintaxis clara, ideal para aprender lógica.</li>
+                        <li> <strong>Web Frontend:</strong> JavaScript - Obligatorio para navegadores.</li>
+                        <li> <strong>Empresarial:</strong> Java o C# - Robustez y escalabilidad.</li>
+                        <li> <strong>Alto Rendimiento:</strong> C++ o Rust - Velocidad extrema.</li>
+                        <li> <strong>Data Science:</strong> Python - Ecosistema más rico.</li>
+                        <li> <strong>Cloud/DevOps:</strong> Go - Diseñado para ello.</li>
+                        <li> <strong>Mobile:</strong> Swift (iOS), Kotlin (Android).</li>
+                    </ul>
+                </section>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer-section">
+            <p>Desarrollado:Ricardo Jaraba Gallego RDSLP</p>
+        </footer>
+    </div>
+
+    <script src="js/seccion.js"></script>
+    <script src="js/lenguajes.js"></script>
+</body>
+</html>

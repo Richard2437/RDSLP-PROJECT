@@ -1,0 +1,232 @@
+.languages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+/* ========== LANGUAGE CARDS ========== */
+.language-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(0, 212, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: slideUp 0.6s ease;
+}
+
+.language-card:hover {
+    border-color: rgba(0, 212, 255, 0.4);
+    background: rgba(30, 41, 59, 0.8);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.15);
+}
+
+/* ========== LANGUAGE HEADER ========== */
+.language-header {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(123, 47, 247, 0.05));
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+.language-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.language-badge.python {
+    background: rgba(52, 152, 219, 0.2);
+    color: #3498db;
+    border: 1px solid #3498db;
+}
+
+.language-badge.javascript {
+    background: rgba(240, 198, 55, 0.2);
+    color: #f0c637;
+    border: 1px solid #f0c637;
+}
+
+.language-badge.java {
+    background: rgba(230, 126, 34, 0.2);
+    color: #e67e22;
+    border: 1px solid #e67e22;
+}
+
+.language-badge.cpp {
+    background: rgba(52, 73, 94, 0.2);
+    color: #34495e;
+    border: 1px solid #34495e;
+}
+
+.language-badge.sql {
+    background: rgba(155, 89, 182, 0.2);
+    color: #9b59b6;
+    border: 1px solid #9b59b6;
+}
+
+.language-badge.go {
+    background: rgba(26, 188, 156, 0.2);
+    color: #1abc9c;
+    border: 1px solid #1abc9c;
+}
+
+.language-year {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ========== LANGUAGE CONTENT ========== */
+.language-content {
+    padding: 25px;
+}
+
+.language-content h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+.language-description {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.language-info {
+    background: rgba(0, 212, 255, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--primary);
+}
+
+.language-info strong {
+    color: var(--primary);
+}
+
+/* ========== BOOK INFO (reutilizable) ========== */
+.book-info {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(0, 212, 255, 0.05);
+    border-radius: 8px;
+}
+
+.book-rating,
+.book-level {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 6px;
+    color: var(--primary);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.book-level {
+    background: rgba(123, 47, 247, 0.1);
+    color: var(--secondary);
+    border-color: rgba(123, 47, 247, 0.3);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1200px) {
+    .languages-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .languages-grid {
+        gap: 20px;
+    }
+
+    .language-card {
+        padding: 0;
+    }
+
+    .language-content {
+        padding: 20px;
+    }
+
+    .language-content h3 {
+        font-size: 20px;
+    }
+
+    .language-info {
+        font-size: 12px;
+        padding: 12px;
+    }
+
+    .code-block {
+        font-size: 11px;
+        padding: 15px;
+    }
+
+    .code-block code {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 480px) {
+    .language-header {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    .language-badge {
+        font-size: 10px;
+    }
+
+    .language-year {
+        font-size: 11px;
+    }
+
+    .language-content {
+        padding: 15px;
+    }
+
+    .language-content h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .language-description {
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+
+    .language-info {
+        font-size: 12px;
+        padding: 10px;
+        line-height: 1.6;
+    }
+
+    .code-block {
+        font-size: 10px;
+        padding: 12px;
+    }
+
+    .code-block code {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+}

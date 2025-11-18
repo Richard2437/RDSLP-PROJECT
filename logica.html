@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDSLP - Lógica de Programación</title>
+    <link rel="stylesheet" href="styles/seccion.css">
+</head>
+<body>
+    <div class="section-container">
+        <!-- Header -->
+        <header class="header-section">
+            <div class="header-content">
+                <div class="back-button-container">
+                    <button id="back-btn" class="btn-back">← Volver al Inicio</button>
+                </div>
+                <h1> Lógica de Programación</h1>
+            </div>
+        </header>
+
+        <!-- Main Contenido -->
+        <main class="main-section">
+            <section class="content">
+                <div class="intro-card">
+                    <h2>Fundamentos de la Lógica de Programación</h2>
+                    <p>La lógica de programación es el pilar fundamental de cualquier lenguaje. Aquí aprenderás los conceptos clave que se aplican universalmente.</p>
+                </div>
+
+                <!-- Conceptos Clave -->
+                <section class="concepts-section">
+                    <h3>Conceptos Clave</h3>
+                    
+                    <div class="concept-card">
+                        <div class="concept-number">1</div>
+                        <h4>Algoritmos</h4>
+                        <p>Un algoritmo es una secuencia finita y bien definida de pasos para resolver un problema específico. Es el blueprint de cualquier programa.</p>
+                        <div class="code-block">
+                            <code>INICIO
+    Leer a, b
+    suma = a + b
+    Imprimir suma
+FIN</code>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-number">2</div>
+                        <h4>Estructuras de Control</h4>
+                        <p>Controlan el flujo de ejecución del programa. Las tres principales son: secuenciales, condicionales (IF/ELSE) y repetitivas (FOR/WHILE).</p>
+                        <div class="code-block">
+                            <code>SI numero > 0 ENTONCES
+    Imprimir "Positivo"
+SINO
+    Imprimir "Negativo"
+FIN SI</code>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-number">3</div>
+                        <h4>Complejidad Algorítmica</h4>
+                        <p>La notación O Grande mide cuánto tiempo o espacio necesita un algoritmo. Esencial para programas eficientes.</p>
+                        <div class="code-block">
+                            <code>O(1) - Constante
+O(n) - Lineal
+O(n²) - Cuadrática
+O(log n) - Logarítmica</code>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-number">4</div>
+                        <h4>Estructuras de Datos</h4>
+                        <p>Formas de organizar datos: Arrays, Listas, Pilas, Colas, Árboles y Grafos. Cada una tiene usos específicos.</p>
+                        <div class="code-block">
+                            <code>Array: [1, 2, 3, 4, 5]
+Lista: [1] -> [2] -> [3]
+Pila: LIFO (Last In First Out)
+Cola: FIFO (First In First Out)</code>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Ejemplos Prácticos -->
+                <section class="examples-section">
+                    <h3>Ejemplos Prácticos</h3>
+                    
+                    <div class="example-card">
+                        <h4>Búsqueda Lineal</h4>
+                        <div class="code-block">
+                            <code>FUNCION BuscarElemento(lista, elemento):
+    PARA i DESDE 0 HASTA Longitud(lista)-1 HACER
+        SI lista[i] = elemento ENTONCES
+            RETORNAR i
+        FIN SI
+    FIN PARA
+    RETORNAR -1
+FIN FUNCION</code>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <h4>Ordenamiento Burbuja</h4>
+                        <div class="code-block">
+                            <code>FUNCION OrdenamientoBurbuja(lista):
+    n = Longitud(lista)
+    PARA i DESDE 0 HASTA n-1 HACER
+        PARA j DESDE 0 HASTA n-i-2 HACER
+            SI lista[j] > lista[j+1] ENTONCES
+                temp = lista[j]
+                lista[j] = lista[j+1]
+                lista[j+1] = temp
+            FIN SI
+        FIN PARA
+    FIN PARA
+    RETORNAR lista
+FIN FUNCION</code>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recursos -->
+                <section class="resources-section">
+                    <h3>Recursos Recomendados</h3>
+                    <ul>
+                        <li>Libro: "Estructuras de Datos y Algoritmos" - Cormen, Leiserson</li>
+                        <li>Libro: "Introduction to Algorithms" - Clásico de la programación</li>
+                        <li>Práctica: Ejercicios en plataformas como LeetCode y HackerRank</li>
+                        <li>Visualización: Sitios que muestran algoritmos en acción</li>
+                    </ul>
+                </section>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer-section">
+            <p>Desarrollado:Ricardo Jaraba Gallego RDSLP</p>
+        </footer>
+    </div>
+
+    <script src="js/seccion.js"></script>
+</body>
+</html>

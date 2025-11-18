@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDSLP - Compartir Contenido</title>
+    <link rel="stylesheet" href="styles/seccion.css">
+    <link rel="stylesheet" href="styles/compartir.css">
+</head>
+<body>
+    <div class="section-container">
+        <!-- Header -->
+        <header class="header-section">
+            <div class="header-content">
+                <div class="back-button-container">
+                    <button id="back-btn" class="btn-back">← Volver al Inicio</button>
+                </div>
+                <h1> Compartir Contenido</h1>
+            </div>
+        </header>
+
+        <!-- Main contenido -->
+        <main class="main-section">
+            <section class="content">
+                <!-- subir ejercicios -->
+                <div class="upload-container">
+                    <div class="upload-card">
+                        <h2> Sube tu Contenido</h2>
+                        <p>Comparte tus ejercicios, tutoriales, proyectos y recursos con la comunidad</p>
+
+                        <form id="uploadForm" class="upload-form">
+                            <!-- Tipo de Contenido -->
+                            <div class="form-group">
+                                <label for="contentType">Tipo de Contenido</label>
+                                <select id="contentType" required>
+                                    <option value="">-- Selecciona un tipo --</option>
+                                    <option value="ejercicio"> Ejercicio</option>
+                                    <option value="tutorial"> Tutorial</option>
+                                    <option value="proyecto"> Proyecto</option>
+                                    <option value="articulo"> Artículo</option>
+                                    <option value="recurso"> Recurso</option>
+                                    <option value="documentacion"> Documentación</option>
+                                </select>
+                            </div>
+
+                            <!-- Lenguaje -->
+                            <div class="form-group">
+                                <label for="language">Lenguaje de Programación</label>
+                                <select id="language" required>
+                                    <option value="">-- Selecciona un lenguaje --</option>
+                                    <option value="python"> Python</option>
+                                    <option value="javascript"> JavaScript</option>
+                                    <option value="java"> Java</option>
+                                    <option value="cpp"> C++</option>
+                                    <option value="c"> C</option>
+                                    <option value="sql"> SQL</option>
+                                    <option value="go"> Go</option>
+                                    <option value="rust"> Rust</option>
+                                    <option value="otro"> Otro</option>
+                                </select>
+                            </div>
+
+                            <!-- Título -->
+                            <div class="form-group">
+                                <label for="title">Título</label>
+                                <input 
+                                    type="text" 
+                                    id="title" 
+                                    placeholder="Ej: Función para calcular factorial en Python"
+                                    maxlength="100"
+                                    required
+                                >
+                                <small id="titleCount">0/100</small>
+                            </div>
+
+                            <!-- Descripción -->
+                            <div class="form-group">
+                                <label for="description">Descripción</label>
+                                <textarea 
+                                    id="description" 
+                                    placeholder="Describe tu contenido..."
+                                    rows="5"
+                                    maxlength="500"
+                                    required
+                                ></textarea>
+                                <small id="descCount">0/500</small>
+                            </div>
+
+                            <!-- Tipo de Recurso -->
+                            <div class="form-group">
+                                <label>¿Cómo compartir?</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="resourceType" value="link" checked>
+                                        <span> Enlace externo</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="resourceType" value="file">
+                                        <span> Archivo</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="resourceType" value="codigo">
+                                        <span> Código directo</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Link Container -->
+                            <div class="form-group" id="linkContainer">
+                                <label for="link">Enlace del Recurso</label>
+                                <input 
+                                    type="url" 
+                                    id="link" 
+                                    placeholder="https://ejemplo.com"
+                                >
+                            </div>
+
+                            <!-- File Container -->
+                            <div class="form-group" id="fileContainer" style="display:none;">
+                                <label for="file">Subir Archivo (PDF, DOC, ZIP)</label>
+                                <div class="file-upload">
+                                    <input 
+                                        type="file" 
+                                        id="file" 
+                                        accept=".pdf,.doc,.docx,.zip,.txt"
+                                    >
+                                    <span class="file-text">Arrastra o haz click para seleccionar</span>
+                                </div>
+                                <small>Máximo 10MB</small>
+                            </div>
+
+                            <!-- Código Container -->
+                            <div class="form-group" id="codigoContainer" style="display:none;">
+                                <label for="codigo">Tu Código</label>
+                                <textarea 
+                                    id="codigo" 
+                                    placeholder="Pega tu código aquí..."
+                                    rows="8"
+                                    style="font-family: 'Courier New', monospace;"
+                                ></textarea>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="form-group">
+                                <label for="tags">Tags (separados por comas)</label>
+                                <input 
+                                    type="text" 
+                                    id="tags" 
+                                    placeholder="recursion, funciones, principiante"
+                                >
+                            </div>
+
+                            <!-- Botones -->
+                            <div class="form-actions">
+                                <button type="submit" class="btn-submit"> Compartir Contenido</button>
+                                <button type="reset" class="btn-reset">Limpiar</button>
+                            </div>
+                        </form>
+
+                        <!-- Mensaje -->
+                        <div id="uploadMessage" class="message hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Filter Section -->
+                <section class="filter-section">
+                    <h2> Contenido Compartido</h2>
+                    
+                    <!-- Filtros -->
+                    <div class="filters-container">
+                        <div class="filter-group">
+                            <label for="filterLanguage">Filtrar por Lenguaje:</label>
+                            <select id="filterLanguage">
+                                <option value="">Todos los lenguajes</option>
+                                <option value="python"> Python</option>
+                                <option value="javascript"> JavaScript</option>
+                                <option value="java"> Java</option>
+                                <option value="cpp"> C++</option>
+                                <option value="c"> C</option>
+                                <option value="sql"> SQL</option>
+                                <option value="go"> Go</option>
+                                <option value="rust"> Rust</option>
+                                <option value="otro"> Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filterType">Filtrar por Tipo:</label>
+                            <select id="filterType">
+                                <option value="">Todos los tipos</option>
+                                <option value="ejercicio"> Ejercicio</option>
+                                <option value="tutorial"> Tutorial</option>
+                                <option value="proyecto"> Proyecto</option>
+                                <option value="articulo"> Artículo</option>
+                                <option value="recurso"> Recurso</option>
+                                <option value="documentacion"> Documentación</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filterSort">Ordenar por:</label>
+                            <select id="filterSort">
+                                <option value="reciente">Más Reciente</option>
+                                <option value="antiguo">Más Antiguo</option>
+                                <option value="popular">Más Popular</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Contenido Grid -->
+                    <div id="contentGrid" class="content-grid">
+                        <!-- Los contenidos se cargarán aquí -->
+                    </div>
+
+                    <!-- Mensaje Sin Contenido -->
+                    <div id="emptyMessage" class="empty-state hidden">
+                        <p> No hay contenido que coincida con tus filtros</p>
+                        <small>Sé el primero en compartir algo</small>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer-section">
+            <p>Desarrollado:Ricardo Jaraba Gallego RDSLP</p>
+        </footer>
+    </div>
+
+    <script src="js/seccion.js"></script>
+    <script src="js/compartir.js"></script>
+</body>
+</html>

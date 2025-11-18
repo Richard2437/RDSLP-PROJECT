@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDSLP - Comunidad</title>
+    <link rel="stylesheet" href="styles/seccion.css">
+    <link rel="stylesheet" href="styles/comunidad.css">
+</head>
+<body>
+    <div class="section-container">
+        <!-- Header -->
+        <header class="header-section">
+            <div class="header-content">
+                <div class="back-button-container">
+                    <button id="back-btn" class="btn-back">← Volver al Inicio</button>
+                </div>
+                <h1> Explorar Comunidad</h1>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-section">
+            <section class="content">
+                <div class="intro-card">
+                    <h2>Descubre el Contenido de la Comunidad</h2>
+                    <p>Explora ejercicios, tutoriales y proyectos compartidos por otros usuarios. Aprende, colabora y comparte tus conocimientos.</p>
+                </div>
+
+                <!-- Búsqueda y Filtros -->
+                <div class="search-section">
+                    <div class="search-bar">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder=" Buscar por título o tags..."
+                            class="search-input"
+                        >
+                    </div>
+
+                    <div class="filters-container">
+                        <div class="filter-group">
+                            <label for="communityLanguage">Lenguaje:</label>
+                            <select id="communityLanguage">
+                                <option value="">Todos</option>
+                                <option value="python"> Python</option>
+                                <option value="javascript"> JavaScript</option>
+                                <option value="java"> Java</option>
+                                <option value="cpp"> C++</option>
+                                <option value="c"> C</option>
+                                <option value="sql"> SQL</option>
+                                <option value="go"> Go</option>
+                                <option value="rust"> Rust</option>
+                                <option value="otro"> Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="communityType">Tipo:</label>
+                            <select id="communityType">
+                                <option value="">Todos los tipos</option>
+                                <option value="ejercicio"> Ejercicio</option>
+                                <option value="tutorial"> Tutorial</option>
+                                <option value="proyecto"> Proyecto</option>
+                                <option value="articulo"> Artículo</option>
+                                <option value="recurso"> Recurso</option>
+                                <option value="documentacion"> Documentación</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="communitySort">Ordenar:</label>
+                            <select id="communitySort">
+                                <option value="reciente"> Más Reciente</option>
+                                <option value="antiguo"> Más Antiguo</option>
+                                <option value="popular"> Más Popular</option>
+                                <option value="recomendado"> Recomendado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Contador de Resultados -->
+                    <div class="results-info">
+                        <span id="resultCount">Cargando...</span>
+                        <button id="clearFilters" class="btn-clear-filters">Limpiar Filtros</button>
+                    </div>
+                </div>
+
+                <!-- Contenido por Usuario -->
+                <section class="community-section">
+                    <div id="communityGrid" class="community-grid">
+                        <!-- Se cargará con JavaScript -->
+                    </div>
+
+                    <!-- Estado Vacío -->
+                    <div id="emptyState" class="empty-state hidden">
+                        <p>No encontramos contenido que coincida con tu búsqueda</p>
+                        <small>Intenta cambiar los filtros o busca otras palabras clave</small>
+                    </div>
+                </section>
+
+                <!-- Usuarios Destacados -->
+                <section class="featured-section">
+                    <h2> Usuarios Más Activos</h2>
+                    <div id="topAuthors" class="authors-grid">
+                        <!-- Se cargará con JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Estadísticas -->
+                <section class="stats-section">
+                    <h2> Estadísticas de la Comunidad</h2>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-number" id="totalContents">0</div>
+                            <div class="stat-label">Contenidos Compartidos</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="totalAuthors">0</div>
+                            <div class="stat-label">Usuarios Activos</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="totalLikes">0</div>
+                            <div class="stat-label">Total de Likes</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="languageCount">9</div>
+                            <div class="stat-label">Lenguajes</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Lenguajes Populares -->
+                <section class="popular-languages">
+                    <h2> Lenguajes Más Populares</h2>
+                    <div id="languageStats" class="language-chart">
+                        <!-- Se cargará con JavaScript -->
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer-section">
+            <p> Desarrollado:Ricardo Jaraba Gallego RDSLP</p>
+        </footer>
+    </div>
+
+    <script src="js/seccion.js"></script>
+    <script src="js/comunidad.js"></script>
+</body>
+</html>

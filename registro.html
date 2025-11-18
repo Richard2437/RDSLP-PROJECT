@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDSLP - Registro</title>
+    <link rel="stylesheet" href="styles/registro.css">
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-box">
+            <div class="logo-section">
+                <h1>RDSLP</h1>
+                <p>Únete a nuestra comunidad</p>
+            </div>
+
+            <form id="registerForm" class="register-form">
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        placeholder="Elige tu usuario" 
+                        minlength="3"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="Mínimo 6 caracteres" 
+                        minlength="6"
+                        required
+                    >
+                    <div class="password-strength">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+                    <small class="strength-text" id="strengthText">Fortaleza de contraseña</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmar Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        placeholder="Repite tu contraseña" 
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-register">Crear Cuenta</button>
+            </form>
+
+            <div class="message-container">
+                <p id="errorMessage" class="message error hidden"></p>
+                <p id="successMessage" class="message success hidden"></p>
+            </div>
+
+            <div class="login-link">
+                <p>¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></p>
+            </div>
+        </div>
+
+        <div class="background-elements">
+            <div class="element element-1"></div>
+            <div class="element element-2"></div>
+            <div class="element element-3"></div>
+        </div>
+    </div>
+
+    <script src="js/registro.js"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDSLP - Mi Perfil</title>
+    <link rel="stylesheet" href="styles/seccion.css">
+    <link rel="stylesheet" href="styles/configuracion.css">
+</head>
+<body>
+    <div class="section-container">
+        <!-- Header -->
+        <header class="header-section">
+            <div class="header-content">
+                <div class="back-button-container">
+                    <button id="back-btn" class="btn-back">← Volver al Inicio</button>
+                </div>
+                <h1>⚙️ Mi Perfil y Configuración</h1>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-section">
+            <section class="content">
+                <!-- Profile Section -->
+                <div class="profile-section">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="avatar">
+                            </div>
+                            <div class="profile-info">
+                                <h2 id="profileName">Usuario</h2>
+                                <p id="profileEmail">usuario@email.com</p>
+                                <span class="join-date" id="joinDate">Se unió hace poco</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Section -->
+                <div class="stats-section">
+                    <div class="stat-card">
+                        <div class="stat-icon"></div>
+                        <div class="stat-info">
+                            <h3 id="uploadCount">0</h3>
+                            <p>Contenidos Compartidos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"></div>
+                        <div class="stat-info">
+                            <h3 id="likesCount">0</h3>
+                            <p>Likes Recibidos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"></div>
+                        <div class="stat-info">
+                            <h3 id="favCount">0</h3>
+                            <p>Favoritos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"></div>
+                        <div class="stat-info">
+                            <h3 id="sectionCount">0</h3>
+                            <p>Secciones Visitadas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tabs -->
+                <div class="settings-container">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="perfil"> Perfil</button>
+                        <button class="tab-btn" data-tab="privacidad"> Privacidad</button>
+                        <button class="tab-btn" data-tab="preferencias"> Preferencias</button>
+                        <button class="tab-btn" data-tab="contenido"> Mi Contenido</button>
+                    </div>
+
+                    <!-- TAB: PERFIL -->
+                    <div id="perfil" class="tab-content active">
+                        <h3>Editar Perfil</h3>
+                        <form id="profileForm" class="settings-form">
+                            <div class="form-group">
+                                <label for="username">Nombre de Usuario</label>
+                                <input type="text" id="username" disabled>
+                                <small>No se puede cambiar</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Correo Electrónico</label>
+                                <input type="email" id="email" placeholder="tu@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bio">Biografía</label>
+                                <textarea id="bio" placeholder="Cuéntame sobre ti..." rows="4" maxlength="200"></textarea>
+                                <small id="bioCount">0/200</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="specialty">Especialidad</label>
+                                <select id="specialty">
+                                    <option value="">-- Selecciona --</option>
+                                    <option value="frontend"> Frontend</option>
+                                    <option value="backend"> Backend</option>
+                                    <option value="fullstack"> Full Stack</option>
+                                    <option value="datascience"> Data Science</option>
+                                    <option value="devops"> DevOps</option>
+                                    <option value="movil"> Mobile</option>
+                                    <option value="otro"> Otro</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lenguajeFav">Lenguaje Favorito</label>
+                                <select id="lenguajeFav">
+                                    <option value="">-- Selecciona --</option>
+                                    <option value="python"> Python</option>
+                                    <option value="javascript"> JavaScript</option>
+                                    <option value="java"> Java</option>
+                                    <option value="cpp"> C++</option>
+                                    <option value="c"> C</option>
+                                    <option value="sql"> SQL</option>
+                                    <option value="go"> Go</option>
+                                    <option value="rust"> Rust</option>
+                                    <option value="otro"> Otro</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-guardar"> Guardar Cambios</button>
+                        </form>
+                    </div>
+
+                    <!-- TAB: PRIVACIDAD -->
+                    <div id="privacidad" class="tab-content">
+                        <h3>Configuración de Privacidad</h3>
+                        <form id="privacyForm" class="settings-form">
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="publicProfile" checked>
+                                    <span>Perfil Público</span>
+                                    <small>Otros usuarios pueden ver tu perfil</small>
+                                </label>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="publicContent" checked>
+                                    <span>Mis Contenidos Públicos</span>
+                                    <small>Otros pueden ver tu contenido compartido</small>
+                                </label>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="notifications" checked>
+                                    <span>Recibir Notificaciones</span>
+                                    <small>Notificaciones de interacción en tu contenido</small>
+                                </label>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="newsletter" checked>
+                                    <span>Newsletter Semanal</span>
+                                    <small>Contenido destacado cada semana</small>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn-guardar"> Guardar Privacidad</button>
+                        </form>
+                    </div>
+
+                    <!-- TAB: PREFERENCIAS -->
+                    <div id="preferencias" class="tab-content">
+                        <h3>Preferencias Generales</h3>
+                        <form id="preferencesForm" class="settings-form">
+                            <div class="form-group">
+                                <label for="theme">Tema</label>
+                                <select id="theme">
+                                    <option value="dark"> Oscuro</option>
+                                    <option value="light"> Claro</option>
+                                    <option value="auto"> Automático</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="language">Idioma</label>
+                                <select id="language">
+                                    <option value="es">🇪🇸 Español</option>
+                                    <option value="en">🇬🇧 English</option>
+                                    <option value="pt">🇧🇷 Português</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="itemsPerPage">Items por Página</label>
+                                <select id="itemsPerPage">
+                                    <option value="10">10 items</option>
+                                    <option value="20" selected>20 items</option>
+                                    <option value="50">50 items</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-guardar"> Guardar Preferencias</button>
+                        </form>
+                    </div>
+
+                    <!-- TAB: MI CONTENIDO -->
+                    <div id="contenido" class="tab-content">
+                        <h3>Mi Contenido Compartido</h3>
+                        <div id="myContentGrid" class="my-content-grid">
+                            <!-- Se llenará con JavaScript -->
+                        </div>
+                        <div id="noContentMsg" class="no-content-msg hidden">
+                            <p>Aún no has compartido contenido</p>
+                            <a href="compartir.html" class="link-btn">Compartir ahora →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="danger-zone">
+                    <h3>Sesión</h3>
+                    <p>Estas acciones no se pueden deshacer</p>
+                    
+                    <div class="danger-actions">
+                        <button id="changePasswordBtn" class="btn-danger">Cambiar Contraseña</button>
+                        <button id="deleteAccountBtn" class="btn-danger-delete">Eliminar Cuenta</button>
+                    </div>
+                </div>
+
+                <!-- Messages -->
+                <div id="settingsMessage" class="message hidden"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer-section">
+            <p>RDSLP - Red Social De Lenguajes de Programación</p>
+        </footer>
+    </div>
+
+    <!-- Modal Cambiar Contraseña -->
+    <div id="passwordModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Cambiar Contraseña</h3>
+            <form id="passwordForm">
+                <div class="form-group">
+                    <label for="currentPassword">Contraseña Actual</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">Nueva Contraseña</label>
+                    <input type="password" id="newPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmNewPassword">Confirmar Nueva Contraseña</label>
+                    <input type="password" id="confirmNewPassword" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-guardar">Cambiar</button>
+                    <button type="button" class="btn-cancelar" onclick="closeModal('passwordModal')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/seccion.js"></script>
+    <script src="js/configuracion.js"></script>
+</body>
+</html>

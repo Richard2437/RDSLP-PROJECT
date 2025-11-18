@@ -1,0 +1,392 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    min-height: 100vh;
+    color: #e2e8f0;
+}
+
+/* ========== VARIABLES ========== */
+:root {
+    --primary: #00d4ff;
+    --primary-dark: #0099cc;
+    --secondary: #7b2ff7;
+    --secondary-dark: #5a1fa8;
+    --dark-bg: #0f172a;
+    --dark-card: #1e293b;
+    --dark-input: #334155;
+    --text-light: #e2e8f0;
+    --text-muted: #94a3b8;
+    --danger: #f56565;
+    --radius: 16px;
+    --transition: all 0.3s ease;
+}
+
+/* ========== SECTION CONTAINER ========== */
+.section-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========== HEADER SECTION ========== */
+.header-section {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border-bottom: 2px solid rgba(0, 212, 255, 0.2);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.back-button-container {
+    flex-shrink: 0;
+}
+
+.btn-back {
+    padding: 10px 20px;
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 14px;
+}
+
+.btn-back:hover {
+    background: var(--primary);
+    color: var(--dark-bg);
+    transform: translateX(-5px);
+}
+
+.header-section h1 {
+    font-size: 32px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ========== MAIN SECTION ========== */
+.main-section {
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 50px 40px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+/* ========== INTRO CARD ========== */
+.intro-card {
+    background: rgba(30, 41, 59, 0.8);
+    border: 2px solid rgba(0, 212, 255, 0.2);
+    border-radius: var(--radius);
+    padding: 40px;
+    animation: slideUp 0.6s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.intro-card h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: var(--text-light);
+}
+
+.intro-card p {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* ========== SECTIONS ========== */
+.concepts-section,
+.examples-section,
+.resources-section {
+    animation: slideUp 0.6s ease;
+    animation-delay: 0.2s;
+    animation-fill-mode: both;
+}
+
+.concepts-section h3,
+.examples-section h3,
+.resources-section h3 {
+    font-size: 26px;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.2);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ========== CONCEPT CARDS ========== */
+.concept-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(0, 212, 255, 0.1);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 25px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.concept-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.05), transparent);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.concept-card:hover {
+    border-color: rgba(0, 212, 255, 0.4);
+    background: rgba(30, 41, 59, 0.8);
+    transform: translateX(5px);
+}
+
+.concept-card:hover::before {
+    opacity: 1;
+}
+
+.concept-number {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--dark-bg);
+    font-size: 18px;
+}
+
+.concept-card h4 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: var(--text-light);
+    margin-top: 5px;
+}
+
+.concept-card p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+/* ========== CODE BLOCKS ========== */
+.code-block {
+    background: #0f172a;
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 8px;
+    padding: 20px;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+    margin-top: 15px;
+}
+
+.code-block code {
+    color: var(--primary);
+    font-size: 13px;
+    line-height: 1.8;
+    display: block;
+    white-space: pre;
+}
+
+/* ========== EXAMPLE CARDS ========== */
+.example-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(0, 212, 255, 0.1);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 25px;
+    transition: var(--transition);
+}
+
+.example-card:hover {
+    border-color: rgba(0, 212, 255, 0.4);
+    background: rgba(30, 41, 59, 0.8);
+}
+
+.example-card h4 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--text-light);
+}
+
+/* ========== RESOURCES SECTION ========== */
+.resources-section ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.resources-section li {
+    padding: 15px 20px;
+    background: rgba(0, 212, 255, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+    color: var(--text-light);
+    font-size: 15px;
+    transition: var(--transition);
+}
+
+.resources-section li:hover {
+    background: rgba(0, 212, 255, 0.1);
+    transform: translateX(5px);
+}
+
+/* ========== FOOTER SECTION ========== */
+.footer-section {
+    background: rgba(30, 41, 59, 0.8);
+    border-top: 1px solid rgba(0, 212, 255, 0.1);
+    padding: 20px 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 50px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .header-content {
+        padding: 0 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header-section h1 {
+        font-size: 24px;
+        flex: 1;
+    }
+
+    .main-section {
+        padding: 30px 20px;
+    }
+
+    .intro-card {
+        padding: 25px;
+    }
+
+    .intro-card h2 {
+        font-size: 24px;
+    }
+
+    .concept-card,
+    .example-card {
+        padding: 20px;
+    }
+
+    .concept-card h4,
+    .example-card h4 {
+        font-size: 18px;
+    }
+
+    .concepts-section h3,
+    .examples-section h3,
+    .resources-section h3 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-section h1 {
+        font-size: 20px;
+    }
+
+    .btn-back {
+        width: 100%;
+        text-align: center;
+    }
+
+    .main-section {
+        padding: 20px 15px;
+    }
+
+    .content {
+        gap: 30px;
+    }
+
+    .intro-card {
+        padding: 15px;
+    }
+
+    .intro-card h2 {
+        font-size: 20px;
+    }
+
+    .intro-card p {
+        font-size: 14px;
+    }
+
+    .concept-card,
+    .example-card {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .concept-number {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .code-block {
+        padding: 15px;
+        font-size: 11px;
+    }
+
+    .code-block code {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+}

@@ -1,0 +1,394 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ========== VARIABLES ========== */
+:root {
+    --primary: #00d4ff;
+    --primary-dark: #0099cc;
+    --secondary: #7b2ff7;
+    --secondary-dark: #5a1fa8;
+    --dark-bg: #0f172a;
+    --dark-card: #1e293b;
+    --dark-input: #334155;
+    --text-light: #e2e8f0;
+    --text-muted: #94a3b8;
+    --danger: #f56565;
+    --success: #48bb78;
+    --warning: #ed8936;
+    --radius: 16px;
+    --transition: all 0.3s ease;
+}
+
+/* ========== CONTENEDOR REGISTRO ========== */
+.register-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.register-box {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    background: rgba(30, 41, 59, 0.95);
+    border: 1px solid rgba(0, 212, 255, 0.1);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 2;
+    animation: slideUp 0.6s ease-out;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== SECCIÓN LOGO ========== */
+.logo-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo-circle {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+    }
+    50% {
+        box-shadow: 0 10px 50px rgba(0, 212, 255, 0.6);
+    }
+}
+
+.logo-section h1 {
+    color: var(--text-light);
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo-section p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ========== FORMULARIO ========== */
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px 14px 11px 40px;
+    background: var(--dark-input);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    color: var(--text-light);
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(51, 65, 85, 0.8);
+    box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.1);
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    top: 37px;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+/* ========== MEDIDOR DE FORTALEZA ========== */
+.password-strength {
+    width: 100%;
+    height: 4px;
+    background: var(--dark-input);
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    background: linear-gradient(90deg, var(--text-muted), var(--warning));
+}
+
+.strength-bar.weak {
+    width: 33%;
+    background: linear-gradient(90deg, var(--danger), var(--danger));
+}
+
+.strength-bar.medium {
+    width: 66%;
+    background: linear-gradient(90deg, var(--warning), var(--warning));
+}
+
+.strength-bar.strong {
+    width: 100%;
+    background: linear-gradient(90deg, var(--success), var(--primary));
+}
+
+.strength-text {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    display: block;
+}
+
+/* ========== BOTÓN REGISTRO ========== */
+.btn-register {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 20px rgba(0, 212, 255, 0.3);
+    margin-top: 10px;
+}
+
+.btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0, 212, 255, 0.5);
+}
+
+.btn-register:active {
+    transform: translateY(0);
+}
+
+.btn-register:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* ========== MENSAJES ========== */
+.message-container {
+    margin-bottom: 15px;
+    min-height: 35px;
+}
+
+.message {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    animation: slideDown 0.3s ease;
+    border-left: 4px solid;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.error {
+    background: rgba(245, 101, 101, 0.1);
+    color: #fca5a5;
+    border-color: #f56565;
+}
+
+.message.success {
+    background: rgba(72, 187, 120, 0.1);
+    color: #86efac;
+    border-color: #48bb78;
+}
+
+.message.hidden {
+    display: none;
+}
+
+/* ========== ENLACE LOGIN ========== */
+.login-link {
+    text-align: center;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+.login-link p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.login-link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.login-link a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ========== ELEMENTOS DE FONDO ========== */
+.background-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.element {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.05;
+}
+
+.element-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--primary);
+    top: -100px;
+    right: -100px;
+    animation: float 8s ease-in-out infinite;
+}
+
+.element-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--secondary);
+    bottom: -50px;
+    left: -50px;
+    animation: float 10s ease-in-out infinite reverse;
+}
+
+.element-3 {
+    width: 200px;
+    height: 200px;
+    background: var(--primary);
+    top: 50%;
+    left: 10%;
+    animation: float 12s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+    }
+    33% {
+        transform: translateY(-30px) translateX(20px);
+    }
+    66% {
+        transform: translateY(30px) translateX(-20px);
+    }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+    .register-box {
+        padding: 30px 20px;
+        margin: 20px;
+        max-height: calc(100vh - 40px);
+    }
+
+    .logo-section h1 {
+        font-size: 28px;
+    }
+
+    .logo-circle {
+        width: 70px;
+        height: 70px;
+        font-size: 35px;
+    }
+
+    .form-group input {
+        padding: 10px 12px 10px 36px;
+        font-size: 12px;
+    }
+
+    .btn-register {
+        padding: 11px;
+        font-size: 13px;
+    }
+
+    .register-form {
+        gap: 15px;
+    }
+}
